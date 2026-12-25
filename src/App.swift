@@ -223,8 +223,8 @@ final class HotKeys {
         }
     }
 
-    /// The test copy adds ⇧⌘, so it never answers for the real one.
-    private static let modifiers = UInt32(controlKey | optionKey) | (P.testCopy ? UInt32(shiftKey | cmdKey) : 0)
+    /// The test copy adds ⇧⌘, so it never answers for the real one, unless it's used in place of it.
+    private static let modifiers = UInt32(controlKey | optionKey) | (P.testCopy && !P.bool("plainShortcuts", false) ? UInt32(shiftKey | cmdKey) : 0)
 
     func start() {
         var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
